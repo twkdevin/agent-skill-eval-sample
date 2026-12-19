@@ -51,29 +51,63 @@ collected. If you run it, please open an issue with:
 Mention codeword `SAMPLE-GH` so we know where you found it. Honest
 negative feedback counts as much as positive.
 
+## MCP Config Auditor (free sample)
+
+Offline stdlib Python script that flags common risks in an MCP client
+config: plaintext secrets, unpinned `npx` packages, shell wrappers and
+auto-approve flags. Save as `audit.py`, run
+`python3 audit.py ~/.config/your-mcp.json` (exit 1 = findings).
+Not a security guarantee. AI-assisted creation disclosed.
+
+<details><summary>audit.py (copy-paste)</summary>
+
+```python
+#!/usr/bin/env python3
+"""Audit an MCP client config (JSON) for common local risks. Offline, stdlib only."""
+import json,re,sys
+SECRET=re.compile(r'(sk-[A-Za-z0-9]{16,}|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----)')
+def walk(x,path=""):
+ if isinstance(x,dict):
+  for k,v in x.items(): yield from walk(v,f"{path}.{k}" if path else k)
+ elif isinstance(x,list):
+  for i,v in enumerate(x): yield from walk(v,f"{path}[{i}]")
+ else: yield path,x
+def audit(cfg):
+ findings=[]
+ servers=cfg.get("mcpServers") or cfg.get("servers") or {}
+ if not isinstance(servers,dict) or not servers: return ["NO_SERVERS: no mcpServers object found"]
+ for name,s in servers.items():
+  if not isinstance(s,dict): findings.append(f"BAD_SERVER {name}"); continue
+  cmd=str(s.get("command","")); args=[str(a) for a in s.get("args",[])]
+  joined=" ".join([cmd]+args)
+  if cmd in ("sh","bash","zsh","cmd","powershell") or "-c" in args: findings.append(f"SHELL_WRAPPER {name}: shell command expands injection surface")
+  if "npx" in cmd or "npx" in args:
+   pkgs=[a for a in args if not a.startswith("-")]
+   if pkgs and not re.search(r'@\d+\.\d+\.\d+$',pkgs[-1]): findings.append(f"UNPINNED_NPX {name}: pin package@x.y.z")
+  if any(a in ("--allow-all","--dangerously-skip-permissions","-y","--yes") for a in args): findings.append(f"AUTO_APPROVE {name}: auto-approve flag present")
+  for path,val in walk(s):
+   if isinstance(val,str) and SECRET.search(val): findings.append(f"PLAINTEXT_SECRET {name} at {path}: move to env/secret store")
+ return findings or ["OK: no common risks found (not a security guarantee)"]
+if __name__=="__main__":
+ cfg=json.load(open(sys.argv[1])) if len(sys.argv)>1 else json.load(sys.stdin)
+ out=audit(cfg); print("\n".join(out)); sys.exit(1 if any(not x.startswith("OK") for x in out) else 0)
+```
+
+</details>
+
+Feedback wanted (demand test, not for sale): open an issue with codeword
+`MCPAUDIT` + which check is missing, or whether a full version (more
+checks, CI gate, fix suggestions) at US$12 / US$2 entry would be worth
+paying for — only say so if true. Negative feedback counts.
+
 ## More demand tests — feedback wanted (not for sale yet)
 
-Six small sample packs are being demand-tested until 2026-12-26.
-Nothing is for sale, no payment is collected, nothing is promised.
-If a full version ever ships, pricing would be US$2 entry / US$12 full.
-To get a free sample or give feedback, open an issue with the codeword
-and one line on your use case. Honest negative feedback counts.
+Until 2026-12-26. Nothing for sale, no payment collected. Open an issue
+with the codeword + one line on your use case.
 
-1. **Agent Log Redactor** — offline script that redacts API keys, tokens,
-   emails and card-like numbers from logs before you paste them into an
-   issue. Codeword `REDACTREADY` + which pattern is missing.
-2. **Customer Interview Kit** — 25-minute problem-discovery script, notes
-   template and 0-8 signal rubric. Codeword `INTERVIEWREADY` + who you
-   would interview.
-3. **25 Excel Formulas Cheat Sheet** — copyable examples, 4 silent-error
-   traps, practice set with answer key. Codeword `FORMULAREADY` + your
-   level and the topic you get stuck on.
-4. **15-Minute Pantry Dinners** — 5 complete dinners from shelf-stable and
-   freezer staples, swaps and one shopping list. Codeword `PANTRY15`.
-5. **Indie Launch Hook Pack** — 30 fill-in social post hooks with examples
-   and a 7-day sequence. Codeword `LAUNCHHOOK` + hook number you'd post.
-6. **First Apartment Move-In Checklist** — timeline checklist plus
-   spreadsheet tracker. Codeword `MOVEIN26` + what's missing for your city.
-
-We count unique codeword replies per test until 2026-12-26 to decide what,
-if anything, to finish. No spam, no mailing list.
+1. **Agent Log Redactor** — offline script redacting API keys, tokens,
+   emails and card-like numbers from logs. Codeword `REDACTREADY`.
+2. **Customer Interview Kit** — 25-minute problem-discovery script +
+   0-8 signal rubric. Codeword `INTERVIEWREADY`.
+3. **Indie Launch Hook Pack** — 30 fill-in social post hooks + 7-day
+   sequence. Codeword `LAUNCHHOOK`.
