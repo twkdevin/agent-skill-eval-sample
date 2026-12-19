@@ -50,3 +50,30 @@ collected. If you run it, please open an issue with:
   paying for — say so explicitly only if true.
 Mention codeword `SAMPLE-GH` so we know where you found it. Honest
 negative feedback counts as much as positive.
+
+## More demand tests — feedback wanted (not for sale yet)
+
+Six small sample packs are being demand-tested until 2026-12-26.
+Nothing is for sale, no payment is collected, nothing is promised.
+If a full version ever ships, pricing would be US$2 entry / US$12 full.
+To get a free sample or give feedback, open an issue with the codeword
+and one line on your use case. Honest negative feedback counts.
+
+1. **Agent Log Redactor** — offline script that redacts API keys, tokens,
+   emails and card-like numbers from logs before you paste them into an
+   issue. Codeword `REDACTREADY` + which pattern is missing.
+2. **Customer Interview Kit** — 25-minute problem-discovery script, notes
+   template and 0-8 signal rubric. Codeword `INTERVIEWREADY` + who you
+   would interview.
+3. **25 Excel Formulas Cheat Sheet** — copyable examples, 4 silent-error
+   traps, practice set with answer key. Codeword `FORMULAREADY` + your
+   level and the topic you get stuck on.
+4. **15-Minute Pantry Dinners** — 5 complete dinners from shelf-stable and
+   freezer staples, swaps and one shopping list. Codeword `PANTRY15`.
+5. **Indie Launch Hook Pack** — 30 fill-in social post hooks with examples
+   and a 7-day sequence. Codeword `LAUNCHHOOK` + hook number you'd post.
+6. **First Apartment Move-In Checklist** — timeline checklist plus
+   spreadsheet tracker. Codeword `MOVEIN26` + what's missing for your city.
+
+We count unique codeword replies per test until 2026-12-26 to decide what,
+if anything, to finish. No spam, no mailing list.
