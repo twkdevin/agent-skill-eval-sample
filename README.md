@@ -40,3 +40,13 @@ gate you can run in CI with zero dependencies.
 report template, failure-taxonomy worksheet. AI-assisted creation disclosed;
 all cases original/synthetic. No results or income promised.
 License (sample): use freely in your own projects; do not resell as-is.
+
+## Feedback wanted (demand test, not for sale yet)
+This free sample is a demand test. Nothing is for sale and no payment is
+collected. If you run it, please open an issue with:
+- your score (e.g. `17/20`) and which cases failed, or
+- a failure mode you think is missing, or
+- whether a full 200-case pack at US$2 entry / US$12 full would be worth
+  paying for — say so explicitly only if true.
+Mention codeword `SAMPLE-GH` so we know where you found it. Honest
+negative feedback counts as much as positive.
