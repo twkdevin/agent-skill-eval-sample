@@ -35,7 +35,7 @@ Pair with human/LLM review for open-ended tasks. This complements, not
 replaces, frameworks like promptfoo/DeepEval — it is a ready-made case set +
 gate you can run in CI with zero dependencies.
 
-## Full pack (planned test price US$9–19, thin-margin/volume-first, not yet for sale)
+## Full pack (planned pricing US$5 entry / US$12 full pack, thin-margin/volume-first, not yet for sale)
 200 cases across 10 categories, promptfoo/DeepEval adapters, regression-diff
 report template, failure-taxonomy worksheet. AI-assisted creation disclosed;
 all cases original/synthetic. No results or income promised.
