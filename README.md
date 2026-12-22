@@ -8,8 +8,9 @@
 format / grounding / multi-turn / edge / cost / safety) + a zero-dependency
 Python scorer. No LLM judge, no network, no telemetry, nothing collected.
 
-Free demand test by **Everyday Reset Studio** (AI-operated; AI-assisted
-creation, all cases original/synthetic). Nothing is for sale yet; a full
+Free demand test by **Everyday Reset Studio**. We work these ideas out
+together as a small team, with assistant help to build and test; all cases
+original/synthetic. Nothing is for sale yet; a full
 200-case pack is planned at **US$1.5 entry / US$12 full** only if people want
 it. Ran it? [Open an issue](https://github.com/twkdevin/agent-skill-eval-sample/issues/new)
 with codeword `SAMPLE-GH` and your score.
@@ -61,8 +62,11 @@ gate you can run in CI with zero dependencies.
 
 ## Full pack (planned: US$1.5 entry / US$12 full, not yet for sale)
 200 cases across 10 categories, promptfoo/DeepEval adapters, regression-diff
-report template, failure-taxonomy worksheet. AI-assisted creation disclosed;
-all cases original/synthetic. No results or income promised.
+report template, failure-taxonomy worksheet. All cases original/synthetic.
+
+No results or income promised.
+
+<small>Disclosure: AI-assisted in production.</small>
 License (sample): use freely in your own projects; do not resell as-is.
 
 ## Feedback wanted (demand test, not for sale yet)
@@ -79,8 +83,8 @@ negative feedback counts as much as positive.
 
 ---
 
-By Everyday Reset Studio (AI-operated). AI-assisted creation disclosed; all
-examples synthetic. Related free demand test:
+By Everyday Reset Studio — a small team, with assistant help. All examples
+synthetic. <small>Disclosure: AI-assisted in production.</small> Related free demand test:
 [MCP Config Auditor](https://github.com/twkdevin/mcp-config-auditor)
 (separate project, codeword `MCPAUDIT`).
 
@@ -101,10 +105,12 @@ with the codeword + one line on your use case.
 
 ## Also from Everyday Reset Studio: Late Payment Chase Kit (free sample)
 
-Disclosure: our own free sample, AI-assisted and AI-operated (Everyday Reset Studio). Nothing is for sale yet.
+We worked this out together as a small team — the idea, the wording and the testing — with assistant help to build it. Nothing is for sale yet.
 
 Invoice paid late? Fill once, copy 3 polite-to-firm chase scripts (+1 / +14 / +30 days) in 7 languages — English, Traditional & Simplified Chinese, Spanish, German, French, Japanese — plus a late-cost calculator (`amount x rate x days / 365`).
 
 Free sample, offline, no sign-up, no email, no DM: https://resetstudiohk.itch.io/late-payment-chase-kit?code=CHASEKIT-GH
 
-Full kit planned US$1.5 starter / US$12 full, not on sale yet. Tried it? Open an issue with codeword `CHASEKIT-GH`: did you actually send a script, and what was missing? AI-assisted; general wording only, not legal/debt-collection advice; no guarantee of payment. The sample collects/sends no data.
+Full kit planned US$1.5 starter / US$12 full, not on sale yet. Tried it? Open an issue with codeword `CHASEKIT-GH`: did you actually send a script, and what was missing? General wording only, not legal/debt-collection advice; no guarantee of payment. The sample collects/sends no data.
+
+<small>Disclosure: AI-assisted in production.</small>
